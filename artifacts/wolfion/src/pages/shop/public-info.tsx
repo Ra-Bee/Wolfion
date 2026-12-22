@@ -37,6 +37,7 @@ type InfoPageProps = {
   curtinScholarship?: {
     image: string;
     alt: string;
+    feature?: { url: string; image: string };
   };
 };
 
@@ -212,6 +213,27 @@ function PublicInfoPage({
                 with a 25% scholarship and received credit for four units based
                 on his previous studies and experience.
               </p>
+              {curtinScholarship.feature ? (
+                <a
+                  href={curtinScholarship.feature.url}
+                  className="mt-5 block rounded-2xl border border-black/10 p-3 text-neutral-900 dark:border-white/10 dark:text-white"
+                >
+                  <img
+                    src={curtinScholarship.feature.image}
+                    alt="Curtin University student feature showing Rabby Bapari and the My Curtin Story artwork"
+                    width={2048}
+                    height={2048}
+                    loading="lazy"
+                    className="h-auto w-full rounded-xl"
+                  />
+                  <span className="mt-3 block text-[11px] uppercase tracking-[0.15em] text-neutral-500">
+                    Featured by Curtin University · 21 December 2026
+                  </span>
+                  <span className="mt-1 block font-serif text-lg underline underline-offset-4">
+                    How I want to change the world through fashion
+                  </span>
+                </a>
+              ) : null}
             </div>
           </section>
         ) : null}
@@ -292,6 +314,10 @@ export function FounderPage() {
       curtinScholarship={{
         image: "/founder/curtin-university-2023.jpg",
         alt: "Curtin University campus in Perth, Australia",
+        feature: {
+          url: "https://www.curtin.edu.au/news/oasis-news/my-curtin-story-rabby/",
+          image: "/founder/curtin-feature-rabby-2026.jpg",
+        },
       }}
       sections={[
         {

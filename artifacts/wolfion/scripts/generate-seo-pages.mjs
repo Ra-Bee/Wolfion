@@ -151,6 +151,7 @@ const pages = [
     scholarshipImage: "/founder/chengdu-textile-college.jpg",
     fashionScholarshipImage: "/founder/beijing-fashion-institute-2021.jpeg",
     curtinScholarshipImage: "/founder/curtin-university-2023.jpg",
+    curtinFeature: { url: "https://www.curtin.edu.au/news/oasis-news/my-curtin-story-rabby/", image: "/founder/curtin-feature-rabby-2026.jpg" },
     schema: ["organization", "person"],
   },
   {
@@ -500,7 +501,7 @@ function bodyMarkup(page) {
   const curtinScholarship = page.curtinScholarshipImage
     ? `<section class="seo-prerender__curtin-scholarship">
         <img src="${page.curtinScholarshipImage}" alt="Curtin University campus in Perth, Australia" width="720" height="360" />
-        <div><p class="seo-prerender__eyebrow">Education journey</p><h2>Curtin University in Australia</h2><p>In 2023, Rabby was admitted to Curtin University in Australia with a 25% scholarship and received credit for four units based on his previous studies and experience.</p></div>
+        <div><p class="seo-prerender__eyebrow">Education journey</p><h2>Curtin University in Australia</h2><p>In 2023, Rabby was admitted to Curtin University in Australia with a 25% scholarship and received credit for four units based on his previous studies and experience.</p>${page.curtinFeature ? `<a href="${page.curtinFeature.url}" style="display:block;margin-top:16px;padding:12px;border:1px solid rgba(128,128,128,.22);border-radius:16px;color:inherit;"><img src="${page.curtinFeature.image}" alt="Curtin University student feature showing Rabby Bapari and the My Curtin Story artwork" width="2048" height="2048" loading="lazy" style="display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:12px;" /><span style="display:block;margin-top:10px;font-size:12px;">Featured by Curtin University · 21 December 2026</span><strong style="display:block;margin-top:4px;">How I want to change the world through fashion</strong></a>` : ""}</div>
       </section>`
     : "";
 
